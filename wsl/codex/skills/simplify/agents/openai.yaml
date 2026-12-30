@@ -1,6 +1,0 @@
-interface:
-  display_name: "Simplify"
-  short_description: "Simplify documents and code while preserving intent"
-  default_prompt: "Use $simplify to simplify these documents and code while preserving meaning and behavior."
-policy:
-  allow_implicit_invocation: true

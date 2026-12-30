@@ -18,27 +18,24 @@ link_path "$WSL_DIR/herdr/config.toml" "$HOME/.config/herdr/config.toml"
 
 # Claude Code
 mkdir -p "$HOME/.claude"
-link_path "$WSL_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+link_path "$WSL_DIR/ai/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 link_path "$WSL_DIR/claude/settings.json" "$HOME/.claude/settings.json"
-link_path "$WSL_DIR/claude/skills" "$HOME/.claude/skills"
+if [ -L "$HOME/.claude/skills" ] && [ "$(readlink "$HOME/.claude/skills")" = "$WSL_DIR/claude/skills" ]; then
+  rm "$HOME/.claude/skills"
+fi
 
 # Codex（CODEX_HOME 指定時はそのディレクトリを使用）
 CODEX_CONFIG_DIR="${CODEX_HOME:-$HOME/.codex}"
 mkdir -p "$CODEX_CONFIG_DIR"
-link_path "$WSL_DIR/codex/AGENTS.md" "$CODEX_CONFIG_DIR/AGENTS.md"
+link_path "$WSL_DIR/ai/AGENTS.md" "$CODEX_CONFIG_DIR/AGENTS.md"
 link_path "$WSL_DIR/codex/config.toml" "$CODEX_CONFIG_DIR/config.toml"
 
-# Codex ユーザースキル（他のスキルは保持する）
-mkdir -p "$HOME/.agents/skills"
-for retired_skill in commit new-branch review-pr; do
+# 廃止した Codex スキルのリンクだけを削除（他のスキルは保持する）
+for retired_skill in commit new-branch review-pr create-pr simplify; do
   skill_link="$HOME/.agents/skills/$retired_skill"
   if [ -L "$skill_link" ] && [ "$(readlink "$skill_link")" = "$WSL_DIR/codex/skills/$retired_skill" ]; then
     rm "$skill_link"
   fi
-done
-for skill_dir in "$WSL_DIR/codex/skills/"*/; do
-  skill_name="$(basename "$skill_dir")"
-  link_path "${skill_dir%/}" "$HOME/.agents/skills/$skill_name"
 done
 
 echo "=== wsl setup done ==="

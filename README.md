@@ -11,17 +11,20 @@ dotfiles/
 │   ├── lib.sh           # リンク配置の共通処理
 │   └── setup.sh         # 共通設定の配置
 ├── windows/             # Windows 専用設定
+│   ├── powershell/      # PowerShell 7
 │   ├── terminal/        # Windows Terminal
 │   ├── sakura/          # Sakura Editor
 │   └── setup.sh         # Windows 設定の配置
 ├── wsl/                 # WSL 専用設定
+│   ├── ai/              # Claude Code / Codex 共通のカスタム指示
 │   ├── bash/            # Bash（.bashrc / .bash_aliases）
-│   ├── claude/          # Claude Code（カスタム指示・権限・スキル）
-│   ├── codex/           # Codex（カスタム指示・権限・スキル）
+│   ├── claude/          # Claude Code（権限・通知・設定）
+│   ├── codex/           # Codex（権限・通知・設定）
+│   ├── herdr/           # Herdr 設定
 │   ├── install.sh       # WSL ツール導入
 │   └── setup.sh         # WSL 設定の配置
 ├── docs/                # ドキュメント
-│   ├── ai/              # Claude Code / Codex・スキル
+│   ├── ai/              # Claude Code / Codex
 │   └── setup/           # 環境構築
 └── .gitignore
 ```
@@ -49,7 +52,7 @@ bash wsl/setup.sh
 
 ## ドキュメント
 
-- [セットアップガイド](docs/setup/windows-setup.md) — 前提条件・インストール手順・注意点
+- [Windows セットアップガイド](docs/setup/windows-setup.md) — 前提条件・インストール手順・注意点
+- [WSL セットアップガイド](docs/setup/wsl-setup.md) — WSL ツール導入・設定配置・Herdr
 - [Claude Code 運用ガイド](docs/ai/claude.md) — 設定ファイルの役割と運用方法
 - [Codex 運用ガイド](docs/ai/codex.md) — 設定ファイルの役割と適用方法
-- [カスタムスキル一覧](docs/ai/skills.md) — 利用可能なスキルとその使い方

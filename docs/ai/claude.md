@@ -1,19 +1,18 @@
 # Claude Code 運用ガイド
 
-個人設定を `wsl/claude/` で管理し、`wsl/setup.sh` で配置します。
+個人設定を `wsl/ai/` と `wsl/claude/` で管理し、`wsl/setup.sh` で配置します。
 
 | 管理元 | 配置先 | 内容 |
 |--------|--------|------|
-| `CLAUDE.md` | `~/.claude/CLAUDE.md` | アイの口調、日本語、作業の境界 |
-| `settings.json` | `~/.claude/settings.json` | モデル・権限・帰属表記・通知 |
-| `skills/` | `~/.claude/skills/` | 必要時に自動選択する運用手順 |
+| `wsl/ai/AGENTS.md` | `~/.claude/CLAUDE.md` | 共通のカスタム指示（方針・安全の境界） |
+| `wsl/claude/settings.json` | `~/.claude/settings.json` | モデル・権限・帰属表記・通知 |
 
 ## 運用方針
 
-常時読む指示には個人の好み、PR まで進める完了条件、作業の境界を置きます。具体的な Git / PR 手順はスキルへ分け、必要時に自動選択します。
+常時読む指示は全プロジェクト共通の基本方針と安全の境界だけに絞り、Codex と同じ `wsl/ai/AGENTS.md` を共有します。
 プロジェクト固有の構成や検証方法は各リポジトリの `CLAUDE.md` に記載します。
 
-スキルは [一覧](skills.md) を参照してください。
+カスタムスキルはこのリポジトリでは管理せず、標準機能と各リポジトリの設定を使います。廃止した `~/.claude/skills` は、このリポジトリを指すリンクだけを `wsl/setup.sh` で削除します。
 
 ## 権限と通知
 
@@ -23,7 +22,7 @@
 - 評価順序は deny → ask → allow です。コマンドの文字列ルールはあらゆる迂回を防ぐ境界ではなく、Read / Edit の拒否と自動審査だけを、Bash からの完全な機密隔離とは扱いません。
 - `preferredNotifChannel: "terminal_bell"` で作業完了・承認待ちをターミナルのベルで通知します。音はターミナル側の設定に依存します。
 - ファイル候補の gitignore 尊重、応答後の所要時間表示、更新チャンネルは既定値を使用します。
-- 帰属表記は `settings.json` に集約し、スキル内では固定しません。
+- 帰属表記は `settings.json` で管理します。
 
 `auto` に対応する最新の Claude Code を使用してください。設定は最新の SchemaStore スキーマで確認していますが、この環境では Claude Code 本体による審査動作を検証していません。
 
